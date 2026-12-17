@@ -47,3 +47,12 @@ Calibration anchors determine the mapping between pixel coordinates and data coo
 - Exit: Ctrl+Q.
 
 See the repository README and [Snap X workflow](snap_workflow.md) for additional interface details.
+
+## Technical documentation
+
+- [API reference](API_REFERENCE.md)
+- [Developer guide](developer.md)
+- [Data transforms and drawing helpers](functions_data_transforms.md)
+- [Data types](types.md)
+- [Utilities](utilities.md)
+- [Smoke tests](smoke_tests.md)
