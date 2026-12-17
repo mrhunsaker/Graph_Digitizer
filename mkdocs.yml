@@ -1,0 +1,5 @@
+site_name: Graph_Digitizer
+site_url: https://mrhunsaker.github.io/Graph_Digitizer/
+repo_url: https://github.com/mrhunsaker/Graph_Digitizer
+theme:
+  name: catppuccin
