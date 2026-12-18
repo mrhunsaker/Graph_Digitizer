@@ -1,0 +1,30 @@
+name: Julia regression tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: julia-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  headless-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Julia
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.10"
+
+      - name: Run GUI-independent regression tests
+        run: julia --startup-file=no -e 'using Test; include("tests/runtests.jl")'
