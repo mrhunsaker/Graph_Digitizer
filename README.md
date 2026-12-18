@@ -209,3 +209,14 @@ If you encounter problems or have enhancement ideas, please open an issue on the
 - Terminal output (errors/tracebacks)
 
 Thank you for using GraphDigitizer — if you find it useful, contributions and feedback are welcome.
+
+Automated headless tests
+------------------------
+
+The `.github/workflows/tests.yml` workflow runs the GUI-independent regression suite on pushes and pull requests to `main`. Run it locally with:
+
+```bash
+julia --startup-file=no -e 'using Test; include("tests/runtests.jl")'
+```
+
+The current tests cover linear/logarithmic coordinate transforms, round-trip mapping, and filename sanitization without opening a GTK window. They do not replace manual testing of image loading, calibration dialogs, point editing, auto-trace, or CSV/JSON export in the desktop GUI.
